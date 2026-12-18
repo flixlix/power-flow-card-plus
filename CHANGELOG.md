@@ -1,5 +1,33 @@
 # power-flow-card-plus
 
+## 0.6.2
+
+### Patch Changes
+
+- **Fix:** Icons, values and lines stay in place on the Fire HD 10 (2023) and other ARM Mali GPUs, which drew them shifted or cut off since 0.4.0. Dots there move as before 0.4.0; `dot_animation: gpu` or `classic` picks a method for every device. ([#522](https://github.com/flixlix/flixlix-cards/pull/522))
+
+- **Fix:** Conditions set up in Home Assistant 2026.10's editor work again: the car's `visibility` and `idle`, and a device's `visibility`. Zone, sun, template and device conditions now count too, instead of always holding. ([#528](https://github.com/flixlix/flixlix-cards/pull/528))
+
+- **Fix:** Flow dots no longer depend on screen measurements, which may be what shifts them off their lines on some devices (#510). `dot_animation: classic` now draws dots inside their line's SVG, like before 0.4.0. ([#548](https://github.com/flixlix/flixlix-cards/pull/548))
+
+- **Fix:** An editor page's title is translated by its own card, so the home flow card's heat pump page no longer reads `editor.heat_pump` when an older power or energy flow card loads first. ([#527](https://github.com/flixlix/flixlix-cards/pull/527))
+
+- **New:** In a sections dashboard, a taller card spreads its rows of circles apart to fill the height, up to the spacing its columns get, then keeps them centred. The lines follow the circles. ([#523](https://github.com/flixlix/flixlix-cards/pull/523))
+
+- **Fix:** A dashboard left open for days no longer gets slower and uses ever more memory. Flow dots kept moving unseen after their flow stopped or the card left the page. ([#551](https://github.com/flixlix/flixlix-cards/pull/551))
+
+- **Fix:** The home's secondary info opens its entity on tap when the home has no entity of its own. ([#520](https://github.com/flixlix/flixlix-cards/pull/520))
+
+- **Fix:** A location condition set up in Home Assistant 2026.11's editor, by zone, area, floor or label, with `match_mode` or `away`, works instead of breaking the card. ([#529](https://github.com/flixlix/flixlix-cards/pull/529))
+
+- **Fix:** Negative values switch to kW, kWh, MW or MWh past the same thresholds as positive ones, so -1200 W shows as -1.2 kW. ([#521](https://github.com/flixlix/flixlix-cards/pull/521))
+
+- **New:** A card added from the card picker starts with the grid, solar, battery and devices from your energy dashboard, and guesses the rest from entity names more carefully than before. ([#524](https://github.com/flixlix/flixlix-cards/pull/524))
+
+- **Docs:** Each card README points at its page on cards.flixlix.com, and the old configurator link now points at the playground. ([#533](https://github.com/flixlix/flixlix-cards/pull/533))
+
+- **Fix:** With `display_zero: false`, the solar circle now hides when production is below `display_zero_tolerance`, instead of staying visible at 0 W. ([#557](https://github.com/flixlix/flixlix-cards/pull/557))
+
 ## 0.6.2-beta.4
 
 ### Patch Changes
